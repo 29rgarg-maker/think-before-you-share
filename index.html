@@ -1,0 +1,1329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Think Before You Share</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800;900&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --dark: #0D1B2A;
+    --red: #C8102E;
+    --teal: #1B4F72;
+    --green: #2E7D32;
+    --white: #F2F2F2;
+    --light-gray: #f5f5f5;
+    --text-dark: #1a1a1a;
+    --text-gray: #444;
+    --border: #ddd;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Open Sans', 'Roboto', sans-serif;
+    color: var(--text-dark);
+    background: var(--white);
+  }
+
+  /* NAV */
+  nav {
+    background: var(--dark);
+    padding: 0;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+  }
+  .nav-inner {
+    display: flex;
+    align-items: center;
+    gap: 0;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+  .nav-brand {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 900;
+    font-size: 14px;
+    color: white;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    padding: 16px 20px 16px 0;
+    white-space: nowrap;
+    cursor: pointer;
+  }
+  .nav-links {
+    display: flex;
+    gap: 0;
+    flex-wrap: wrap;
+  }
+  .nav-links a {
+    color: rgba(255,255,255,0.8);
+    text-decoration: none;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 16px 14px;
+    transition: all 0.2s;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    cursor: pointer;
+  }
+  .nav-links a:hover, .nav-links a.active {
+    color: white;
+    background: rgba(255,255,255,0.1);
+  }
+
+  /* PAGES */
+  .page { display: none; animation: fadeIn 0.3s ease; }
+  .page.active { display: block; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+  /* ===== PAGE 1: HOME ===== */
+  .hero {
+    background: var(--dark);
+    color: white;
+    padding: 64px 24px 48px;
+    text-align: left;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: 0; right: 0; bottom: 0;
+    width: 45%;
+    background: linear-gradient(135deg, #1a2a3a 0%, #0d1b2a 100%);
+    clip-path: polygon(15% 0, 100% 0, 100% 100%, 0% 100%);
+  }
+  .hero-img-overlay {
+    position: absolute;
+    top: 0; right: 0; bottom: 0;
+    width: 45%;
+    overflow: hidden;
+  }
+  .hero-img-overlay::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to right, var(--dark) 0%, rgba(13,27,42,0.7) 40%, rgba(13,27,42,0.4) 100%);
+  }
+  .breaking-news-box {
+    position: absolute;
+    top: 40px; right: 60px;
+    background: white;
+    border-radius: 8px;
+    padding: 20px;
+    width: 200px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+    z-index: 2;
+    text-align: center;
+  }
+  .breaking-news-box .breaking-tag {
+    background: var(--red);
+    color: white;
+    font-size: 10px;
+    font-weight: 800;
+    padding: 3px 8px;
+    border-radius: 3px;
+    font-family: 'Montserrat', sans-serif;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    display: inline-block;
+    margin-bottom: 8px;
+  }
+  .breaking-news-box .breaking-title {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--text-dark);
+    margin-bottom: 10px;
+    line-height: 1.4;
+  }
+  .false-badge {
+    background: var(--red);
+    color: white;
+    font-size: 24px;
+    font-weight: 900;
+    font-family: 'Montserrat', sans-serif;
+    padding: 6px 16px;
+    display: inline-block;
+    transform: rotate(-5deg);
+    border: 3px solid #a00;
+  }
+  .hero-content { position: relative; z-index: 3; max-width: 520px; }
+  .hero h1 {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 52px;
+    font-weight: 900;
+    line-height: 1.05;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+  .hero h1 span { color: var(--red); }
+  .hero .tagline {
+    font-size: 13px;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.7);
+    letter-spacing: 2px;
+    margin-bottom: 20px;
+  }
+  .hero p {
+    font-size: 15px;
+    line-height: 1.7;
+    color: rgba(255,255,255,0.85);
+    margin-bottom: 28px;
+    max-width: 440px;
+  }
+  .hero-cta {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .btn {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    padding: 14px 28px;
+    border: none;
+    cursor: pointer;
+    transition: all 0.2s;
+    text-decoration: none;
+    display: inline-block;
+  }
+  .btn-red { background: var(--red); color: white; }
+  .btn-red:hover { background: #a50d25; }
+  .btn-outline { background: transparent; color: white; border: 2px solid white; }
+  .btn-outline:hover { background: rgba(255,255,255,0.15); }
+
+  .goal-section {
+    background: var(--dark);
+    color: white;
+    padding: 32px 24px;
+    border-top: 1px solid rgba(255,255,255,0.1);
+  }
+  .goal-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 32px;
+    align-items: center;
+  }
+  .goal-section h2 {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 18px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 12px;
+  }
+  .goal-section p { font-size: 14px; line-height: 1.7; color: rgba(255,255,255,0.8); }
+  .quote-block {
+    background: rgba(255,255,255,0.05);
+    border-left: 4px solid var(--red);
+    padding: 20px 24px;
+    font-size: 14px;
+    line-height: 1.7;
+    color: rgba(255,255,255,0.85);
+    font-style: italic;
+    border-radius: 0 4px 4px 0;
+  }
+  .quote-block::before { content: '\201C'; font-size: 40px; color: var(--red); line-height: 0.5; vertical-align: -18px; margin-right: 6px; }
+
+  .pvt-strip {
+    background: var(--dark);
+    border-top: 2px solid rgba(255,255,255,0.15);
+    padding: 24px;
+  }
+  .pvt-strip-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    gap: 32px;
+    justify-content: center;
+  }
+  .pvt-item { text-align: center; color: white; }
+  .pvt-icon { font-size: 28px; margin-bottom: 8px; display: block; }
+  .pvt-label {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 13px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: white;
+    display: block;
+  }
+  .pvt-sub { font-size: 11px; color: rgba(255,255,255,0.6); }
+
+  /* ===== PAGE 2: THE PROBLEM ===== */
+  .page-container {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 48px 24px;
+  }
+  .page-title {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 32px;
+    font-weight: 900;
+    text-transform: uppercase;
+    color: var(--text-dark);
+    margin-bottom: 16px;
+  }
+  .page-intro { font-size: 15px; line-height: 1.7; color: var(--text-gray); margin-bottom: 36px; }
+
+  .two-col-cards {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    margin-bottom: 36px;
+  }
+  .info-card {
+    border: 2px solid var(--border);
+    border-radius: 6px;
+    padding: 24px;
+    text-align: center;
+  }
+  .info-card.mis { border-color: var(--teal); background: rgba(27,79,114,0.04); }
+  .info-card.dis { border-color: var(--red); background: rgba(200,16,46,0.04); }
+  .info-card .card-icon { font-size: 36px; margin-bottom: 12px; display: block; }
+  .info-card h3 {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 14px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 10px;
+  }
+  .info-card.mis h3 { color: var(--teal); }
+  .info-card.dis h3 { color: var(--red); }
+  .info-card p { font-size: 13px; line-height: 1.6; color: var(--text-gray); }
+
+  .section-heading {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 16px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--text-dark);
+    margin: 36px 0 20px;
+    text-align: center;
+  }
+  .who-quote {
+    background: #f0f7ff;
+    border: 1px solid #b8d4f0;
+    border-radius: 6px;
+    padding: 20px 24px;
+    font-size: 14px;
+    line-height: 1.7;
+    color: var(--text-gray);
+    margin-bottom: 36px;
+  }
+
+  .root-causes {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin-bottom: 36px;
+  }
+  .cause-item {
+    text-align: center;
+    padding: 20px 16px;
+    background: var(--light-gray);
+    border-radius: 8px;
+  }
+  .cause-item .cause-icon { font-size: 32px; display: block; margin-bottom: 10px; }
+  .cause-item p { font-size: 12px; line-height: 1.5; color: var(--text-gray); }
+
+  /* ===== PAGE 3: WHY IT MATTERS ===== */
+  .matters-hero {
+    background: var(--dark);
+    color: white;
+    padding: 48px 24px;
+    text-align: center;
+    margin-bottom: 0;
+  }
+  .matters-hero h1 {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 36px;
+    font-weight: 900;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+  .matters-hero p { font-size: 16px; color: rgba(255,255,255,0.8); max-width: 600px; margin: 0 auto; line-height: 1.7; }
+
+  .impact-areas {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 40px 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .impact-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 20px;
+    padding: 20px 24px;
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+  }
+  .impact-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    flex-shrink: 0;
+  }
+  .impact-icon.health { background: rgba(200,16,46,0.12); }
+  .impact-icon.demo { background: rgba(27,79,114,0.12); }
+  .impact-icon.edu { background: rgba(46,125,50,0.12); }
+  .impact-icon.soc { background: rgba(102,16,242,0.1); }
+  .impact-item h3 {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 14px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 6px;
+  }
+  .impact-item.health h3 { color: var(--red); }
+  .impact-item.demo h3 { color: var(--teal); }
+  .impact-item.edu h3 { color: var(--green); }
+  .impact-item.soc h3 { color: #660099; }
+  .impact-item p { font-size: 14px; line-height: 1.6; color: var(--text-gray); }
+
+  .stats-banner {
+    background: var(--dark);
+    color: white;
+    padding: 32px 24px;
+  }
+  .stats-inner {
+    max-width: 800px;
+    margin: 0 auto;
+    display: flex;
+    gap: 0;
+    justify-content: center;
+  }
+  .stat-block {
+    flex: 1;
+    padding: 20px 24px;
+    text-align: center;
+    border-right: 1px solid rgba(255,255,255,0.2);
+  }
+  .stat-block:last-child { border-right: none; }
+  .stat-num {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 48px;
+    font-weight: 900;
+    color: var(--red);
+    line-height: 1;
+    margin-bottom: 8px;
+  }
+  .stat-desc { font-size: 13px; line-height: 1.5; color: rgba(255,255,255,0.8); }
+  .stat-source { font-size: 11px; color: rgba(255,255,255,0.5); margin-top: 6px; font-style: italic; }
+
+  .matters-conclusion {
+    background: #f9f9f9;
+    padding: 24px;
+    text-align: center;
+  }
+  .matters-conclusion p {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--text-dark);
+    max-width: 600px;
+    margin: 0 auto;
+  }
+
+  /* ===== PAGE 4: THE SOLUTION ===== */
+  .solution-intro {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 48px 24px 32px;
+  }
+  .solution-intro .page-title { margin-bottom: 12px; }
+  .solution-intro p { font-size: 15px; line-height: 1.7; color: var(--text-gray); }
+
+  .pvt-steps {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 0 24px 40px;
+  }
+  .steps-row {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 32px;
+  }
+  .step-card {
+    flex: 1;
+    text-align: center;
+    padding: 28px 20px;
+    border-radius: 8px;
+    position: relative;
+  }
+  .step-card.pause { background: var(--red); color: white; }
+  .step-card.verify { background: var(--teal); color: white; }
+  .step-card.think { background: var(--green); color: white; }
+  .step-num {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 11px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    opacity: 0.8;
+    margin-bottom: 8px;
+  }
+  .step-icon { font-size: 48px; display: block; margin-bottom: 12px; }
+  .step-card h3 {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 18px;
+    font-weight: 900;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+  .step-card p { font-size: 13px; line-height: 1.6; opacity: 0.9; }
+  .step-arrow { font-size: 28px; color: var(--border); font-weight: 700; }
+
+  .solution-detail {
+    background: var(--light-gray);
+    padding: 36px 24px;
+  }
+  .solution-detail-inner { max-width: 800px; margin: 0 auto; }
+  .solution-detail p { font-size: 14px; line-height: 1.7; color: var(--text-gray); margin-bottom: 16px; }
+
+  .campaign-slogan {
+    max-width: 800px;
+    margin: 32px auto;
+    padding: 0 24px;
+  }
+  .slogan-box {
+    background: var(--dark);
+    color: white;
+    padding: 32px 40px;
+    border-radius: 8px;
+    text-align: center;
+  }
+  .slogan-box .slogan-label {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: rgba(255,255,255,0.5);
+    margin-bottom: 16px;
+  }
+  .slogan-box blockquote {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 1.5;
+    font-style: italic;
+    color: white;
+  }
+
+  /* ===== PAGE 5: SPOT FAKE NEWS ===== */
+  .spot-hero {
+    background: var(--dark);
+    color: white;
+    padding: 40px 24px;
+  }
+  .spot-hero h1 {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 30px;
+    font-weight: 900;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+  .spot-hero p { font-size: 15px; color: rgba(255,255,255,0.8); }
+
+  .spot-content {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 40px 24px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 32px;
+  }
+  .checklist-box { }
+  .checklist-title {
+    background: var(--red);
+    color: white;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 13px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    padding: 10px 16px;
+    margin-bottom: 0;
+  }
+  .checklist-items { border: 2px solid var(--red); border-top: none; }
+  .checklist-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--border);
+    font-size: 13px;
+    color: var(--text-gray);
+    line-height: 1.5;
+    cursor: pointer;
+    transition: background 0.15s;
+    position: relative;
+  }
+  .checklist-item:last-child { border-bottom: none; }
+  .checklist-item:hover { background: #fff8f8; }
+  .checklist-item input[type="checkbox"] {
+    margin-top: 2px;
+    accent-color: var(--red);
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+    cursor: pointer;
+  }
+  .checklist-item label { cursor: pointer; }
+  .checklist-item .item-label {
+    font-weight: 700;
+    color: var(--text-dark);
+    display: block;
+    margin-bottom: 2px;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  .examples-box h3 {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 14px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 16px;
+    color: var(--text-dark);
+  }
+  .example-item {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 16px;
+    margin-bottom: 12px;
+    position: relative;
+  }
+  .example-quote { font-size: 13px; color: var(--text-dark); font-style: italic; line-height: 1.5; margin-bottom: 10px; }
+  .fake-stamp {
+    display: inline-block;
+    background: var(--red);
+    color: white;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 900;
+    font-size: 11px;
+    padding: 3px 10px;
+    border-radius: 3px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    border: 2px solid #900;
+    transform: rotate(-2deg);
+    display: inline-block;
+  }
+  .red-flags {
+    font-size: 12px;
+    color: var(--text-gray);
+    margin-top: 8px;
+  }
+  .red-flags strong { color: var(--red); }
+
+  .spot-warning {
+    background: #fff3cd;
+    border: 2px solid #ffc107;
+    border-radius: 8px;
+    padding: 16px 20px;
+    margin: 0 24px 32px;
+    max-width: 1000px;
+    margin-left: auto;
+    margin-right: auto;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+  .spot-warning .warn-icon { font-size: 32px; }
+  .spot-warning p {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    color: #856404;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  /* ===== PAGE 6: TAKE ACTION ===== */
+  .action-hero {
+    background: var(--dark);
+    color: white;
+    padding: 40px 24px;
+    text-align: center;
+  }
+  .action-hero h1 {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 30px;
+    font-weight: 900;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+  .action-hero p { font-size: 15px; color: rgba(255,255,255,0.8); }
+
+  .action-columns {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 40px 24px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin-bottom: 0;
+  }
+  .action-col { }
+  .action-col-header {
+    color: white;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 13px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    padding: 12px 16px;
+    text-align: center;
+    border-radius: 4px 4px 0 0;
+  }
+  .action-col-header.students { background: var(--teal); }
+  .action-col-header.schools { background: var(--green); }
+  .action-col-header.platforms { background: var(--red); }
+  .action-col-body {
+    border: 2px solid;
+    border-top: none;
+    border-radius: 0 0 4px 4px;
+    padding: 16px;
+  }
+  .action-col.students .action-col-body { border-color: var(--teal); }
+  .action-col.schools .action-col-body { border-color: var(--green); }
+  .action-col.platforms .action-col-body { border-color: var(--red); }
+  .action-list { list-style: none; }
+  .action-list li {
+    font-size: 13px;
+    line-height: 1.5;
+    color: var(--text-gray);
+    padding: 6px 0;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+  }
+  .action-list li:last-child { border-bottom: none; }
+  .action-list li::before {
+    content: '▸';
+    color: var(--teal);
+    font-size: 12px;
+    margin-top: 1px;
+    flex-shrink: 0;
+  }
+  .action-col.schools .action-list li::before { color: var(--green); }
+  .action-col.platforms .action-list li::before { color: var(--red); }
+
+  .pledge-section {
+    background: var(--dark);
+    color: white;
+    padding: 40px 24px;
+    text-align: center;
+    margin-top: 32px;
+  }
+  .pledge-section .pledge-icon { font-size: 48px; margin-bottom: 16px; display: block; }
+  .pledge-section h2 {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 22px;
+    font-weight: 900;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+  .pledge-section p {
+    font-size: 16px;
+    font-style: italic;
+    color: rgba(255,255,255,0.85);
+    max-width: 500px;
+    margin: 0 auto 24px;
+    line-height: 1.6;
+  }
+  .pledge-btn {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 14px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    background: white;
+    color: var(--dark);
+    border: none;
+    padding: 16px 36px;
+    cursor: pointer;
+    border-radius: 4px;
+    transition: all 0.2s;
+  }
+  .pledge-btn:hover { background: #eee; }
+  .pledge-btn.pledged { background: var(--green); color: white; }
+  .pledge-count {
+    margin-top: 20px;
+    font-size: 14px;
+    color: rgba(255,255,255,0.6);
+  }
+  .pledge-count strong { color: white; font-family: 'Montserrat', sans-serif; font-size: 24px; font-weight: 900; }
+
+  /* ===== PAGE 7: WORKS CITED ===== */
+  .works-container {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 48px 24px;
+  }
+  .works-container .page-title { margin-bottom: 32px; border-bottom: 3px solid var(--dark); padding-bottom: 16px; }
+  .citation {
+    padding: 16px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 14px;
+    line-height: 1.7;
+    color: var(--text-dark);
+  }
+  .citation:last-child { border-bottom: none; }
+  .citation strong { font-weight: 700; }
+  .citation a { color: var(--teal); word-break: break-all; }
+  .citation a:hover { color: var(--dark); }
+
+  /* Edit mode */
+  .edit-bar {
+    background: #fff9c4;
+    border-bottom: 2px solid #ffc107;
+    padding: 10px 24px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 13px;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 600;
+  }
+  .edit-bar.hidden { display: none; }
+  .edit-toggle {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    background: var(--dark);
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    cursor: pointer;
+    border-radius: 4px;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.3);
+    z-index: 999;
+    transition: all 0.2s;
+  }
+  .edit-toggle:hover { background: #1a2a3a; }
+  .edit-toggle.active { background: var(--red); }
+  [contenteditable="true"] {
+    outline: 2px dashed rgba(200,16,46,0.5);
+    outline-offset: 2px;
+    border-radius: 2px;
+    cursor: text;
+  }
+  [contenteditable="true"]:focus {
+    outline-color: var(--red);
+    background: rgba(255,255,0,0.05);
+  }
+
+  /* Responsive */
+  @media (max-width: 700px) {
+    .hero h1 { font-size: 34px; }
+    .goal-inner, .two-col-cards, .root-causes, .spot-content, .action-columns, .steps-row { grid-template-columns: 1fr; flex-direction: column; }
+    .step-arrow { display: none; }
+    .breaking-news-box { display: none; }
+    .hero::before { display: none; }
+    .stats-inner { flex-direction: column; }
+    .stat-block { border-right: none; border-bottom: 1px solid rgba(255,255,255,0.2); }
+  }
+</style>
+</head>
+<body>
+
+<!-- EDIT TOGGLE -->
+<button class="edit-toggle" id="editToggle" onclick="toggleEdit()">✏ Edit Mode</button>
+
+<!-- EDIT BAR -->
+<div class="edit-bar hidden" id="editBar">
+  ✏ <strong>Edit Mode ON</strong> — Click any text on the page to edit it. Changes are live and visible immediately.
+  <button onclick="toggleEdit()" style="margin-left:auto;background:var(--red);color:white;border:none;padding:6px 14px;font-family:Montserrat,sans-serif;font-weight:700;font-size:12px;text-transform:uppercase;cursor:pointer;border-radius:3px;">Exit Edit Mode</button>
+</div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <div class="nav-brand" onclick="showPage('home')">Think Before You Share</div>
+    <div class="nav-links">
+      <a onclick="showPage('home')" id="nav-home" class="active">Home</a>
+      <a onclick="showPage('problem')" id="nav-problem">The Problem</a>
+      <a onclick="showPage('matters')" id="nav-matters">Why It Matters</a>
+      <a onclick="showPage('solution')" id="nav-solution">The Solution</a>
+      <a onclick="showPage('spot')" id="nav-spot">Spot Fake News</a>
+      <a onclick="showPage('action')" id="nav-action">Take Action</a>
+      <a onclick="showPage('works')" id="nav-works">Works Cited</a>
+    </div>
+  </div>
+</nav>
+
+<!-- ===== PAGE 1: HOME ===== -->
+<div class="page active" id="page-home">
+  <div class="hero">
+    <div class="hero-img-overlay"></div>
+    <div class="breaking-news-box">
+      <div class="breaking-tag">Breaking News</div>
+      <div class="breaking-title">Unverified claim goes viral in minutes</div>
+      <div class="false-badge">FALSE</div>
+    </div>
+    <div class="hero-content">
+      <div class="tagline">Misinformation spreads fast.</div>
+      <h1>Think Before <span>You Share</span></h1>
+      <p>Every day, people see and share information online that may not be true. Some of it is accidental. Some of it is meant to deceive.</p>
+      <p>This campaign will help you pause, verify, and think before you share.</p>
+      <div class="hero-cta">
+        <button class="btn btn-red" onclick="showPage('problem')">Learn the Problem</button>
+        <button class="btn btn-outline" onclick="showPage('solution')">See the Solution</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="goal-section">
+    <div class="goal-inner">
+      <div>
+        <h2>What Is Our Goal?</h2>
+        <p>We want to help students and online users recognize misinformation, question unreliable sources, and make smarter choices before reposting information.</p>
+      </div>
+      <div class="quote-block">
+        Before you like, comment, or share, ask yourself: Who made this? What evidence supports it? Can I verify it somewhere else?
+      </div>
+    </div>
+  </div>
+
+  <div class="pvt-strip">
+    <div class="pvt-strip-inner">
+      <div class="pvt-item">
+        <span class="pvt-icon">⏸</span>
+        <span class="pvt-label">Pause</span>
+        <span class="pvt-sub">Don't react too fast.</span>
+      </div>
+      <div class="pvt-item">
+        <span class="pvt-icon">🔍</span>
+        <span class="pvt-label">Verify</span>
+        <span class="pvt-sub">Check the facts.</span>
+      </div>
+      <div class="pvt-item">
+        <span class="pvt-icon">🧠</span>
+        <span class="pvt-label">Think</span>
+        <span class="pvt-sub">Make smart choices.</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== PAGE 2: THE PROBLEM ===== -->
+<div class="page" id="page-problem">
+  <div class="page-container">
+    <h1 class="page-title">What Is the Problem?</h1>
+    <p class="page-intro">Misinformation and disinformation are major problems in today's digital world. They spread quickly through social media, websites, videos, and artificial intelligence.</p>
+
+    <div class="two-col-cards">
+      <div class="info-card mis">
+        <span class="card-icon">ℹ️</span>
+        <h3>Misinformation</h3>
+        <p>False or misleading information shared without harmful intent.</p>
+      </div>
+      <div class="info-card dis">
+        <span class="card-icon">🎭</span>
+        <h3>Disinformation</h3>
+        <p>False information created on purpose to manipulate or deceive people.</p>
+      </div>
+    </div>
+
+    <div class="who-quote">
+      The World Health Organization describes an "infodemic" as too much information, including false or misleading information, spreading through digital and physical spaces, which can cause confusion, harm, and mistrust (World Health Organization).
+    </div>
+
+    <h2 class="section-heading">Root Causes</h2>
+    <div class="root-causes">
+      <div class="cause-item">
+        <span class="cause-icon">❤️‍🔥</span>
+        <p>People share emotional posts before checking facts.</p>
+      </div>
+      <div class="cause-item">
+        <span class="cause-icon">📱</span>
+        <p>Social media algorithms amplify attention-grabbing content.</p>
+      </div>
+      <div class="cause-item">
+        <span class="cause-icon">🌐</span>
+        <p>Fake websites and accounts can look professional.</p>
+      </div>
+      <div class="cause-item">
+        <span class="cause-icon">🤖</span>
+        <p>AI can create realistic fake images, videos, and text.</p>
+      </div>
+      <div class="cause-item">
+        <span class="cause-icon">🔄</span>
+        <p>Repeated false claims can start to feel true over time.</p>
+      </div>
+      <div class="cause-item">
+        <span class="cause-icon">⚡</span>
+        <p>Content spreads faster than fact-checkers can respond.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== PAGE 3: WHY IT MATTERS ===== -->
+<div class="page" id="page-matters">
+  <div class="matters-hero">
+    <h1>Why Misinformation Matters</h1>
+    <p>Misinformation affects how people think, vote, learn, and make decisions. It can create fear, confusion, and division.</p>
+  </div>
+
+  <div class="impact-areas">
+    <div class="impact-item health">
+      <div class="impact-icon health">❤️</div>
+      <div>
+        <h3>Public Health</h3>
+        <p>Misinformation can lead people to make dangerous choices during health emergencies.</p>
+      </div>
+    </div>
+    <div class="impact-item demo">
+      <div class="impact-icon demo">🗳️</div>
+      <div>
+        <h3>Elections & Democracy</h3>
+        <p>False information can influence voters and damage trust in democratic systems.</p>
+      </div>
+    </div>
+    <div class="impact-item edu">
+      <div class="impact-icon edu">📚</div>
+      <div>
+        <h3>Education</h3>
+        <p>Students may believe false information and struggle to learn accurate facts.</p>
+      </div>
+    </div>
+    <div class="impact-item soc">
+      <div class="impact-icon soc">🤝</div>
+      <div>
+        <h3>Society</h3>
+        <p>Misinformation can divide communities and make it harder for people to agree on basic facts.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="stats-banner">
+    <div class="stats-inner">
+      <div class="stat-block">
+        <div class="stat-num">70%</div>
+        <div class="stat-desc">of Americans are concerned about misinformation online</div>
+        <div class="stat-source">MIT Sloan</div>
+      </div>
+      <div class="stat-block">
+        <div class="stat-num">6x</div>
+        <div class="stat-desc">False news spreads six times faster on Twitter than true news</div>
+        <div class="stat-source">MIT Sloan</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="matters-conclusion">
+    <p>When people cannot agree on facts, we cannot solve real problems.</p>
+  </div>
+</div>
+
+<!-- ===== PAGE 4: THE SOLUTION ===== -->
+<div class="page" id="page-solution">
+  <div class="solution-intro">
+    <h1 class="page-title">The Solution: Pause, Verify, Think</h1>
+    <p>The best way to fight misinformation is to stop it before it spreads. Use this simple 3-step strategy:</p>
+  </div>
+
+  <div class="pvt-steps">
+    <div class="steps-row">
+      <div class="step-card pause">
+        <div class="step-num">Step 1</div>
+        <span class="step-icon">⏸</span>
+        <h3>Pause</h3>
+        <p>Don't immediately share shocking or emotional content.</p>
+      </div>
+      <div class="step-arrow">→</div>
+      <div class="step-card verify">
+        <div class="step-num">Step 2</div>
+        <span class="step-icon">🔍</span>
+        <h3>Verify</h3>
+        <p>Check the source, look for evidence, and compare with trusted sources.</p>
+      </div>
+      <div class="step-arrow">→</div>
+      <div class="step-card think">
+        <div class="step-num">Step 3</div>
+        <span class="step-icon">🧠</span>
+        <h3>Think</h3>
+        <p>Ask if the post is trying to inform you or manipulate you.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="solution-detail">
+    <div class="solution-detail-inner">
+      <p>Media and information literacy teaches people to evaluate information and think critically before sharing. Social media platforms can also help by labeling AI-generated content, improving fact-checking tools, and reducing the spread of harmful false claims (Mozilla Foundation).</p>
+    </div>
+  </div>
+
+  <div class="campaign-slogan">
+    <div class="slogan-box">
+      <div class="slogan-label">Our Campaign Slogan</div>
+      <blockquote>"Pause before you post. Verify before you believe. Think before you share."</blockquote>
+    </div>
+  </div>
+</div>
+
+<!-- ===== PAGE 5: SPOT FAKE NEWS ===== -->
+<div class="page" id="page-spot">
+  <div class="spot-hero">
+    <h1>Can You Spot Misinformation?</h1>
+    <p>Look for warning signs before trusting or sharing information.</p>
+  </div>
+
+  <div class="spot-content">
+    <div class="checklist-box">
+      <div class="checklist-title">Red Flag Checklist</div>
+      <div class="checklist-items">
+        <label class="checklist-item">
+          <input type="checkbox">
+          <div>
+            <span class="item-label">Source</span>
+            Who posted this? Is the source reliable?
+          </div>
+        </label>
+        <label class="checklist-item">
+          <input type="checkbox">
+          <div>
+            <span class="item-label">Evidence</span>
+            Does the post include facts, research, or expert support?
+          </div>
+        </label>
+        <label class="checklist-item">
+          <input type="checkbox">
+          <div>
+            <span class="item-label">Date</span>
+            Is the information current or outdated?
+          </div>
+        </label>
+        <label class="checklist-item">
+          <input type="checkbox">
+          <div>
+            <span class="item-label">Author</span>
+            Is there a real person or organization behind it?
+          </div>
+        </label>
+        <label class="checklist-item">
+          <input type="checkbox">
+          <div>
+            <span class="item-label">Emotion</span>
+            Is the post trying to make you angry, scared, or shocked?
+          </div>
+        </label>
+        <label class="checklist-item">
+          <input type="checkbox">
+          <div>
+            <span class="item-label">Cross-Check</span>
+            Can you find the same information on another trusted website?
+          </div>
+        </label>
+      </div>
+    </div>
+
+    <div class="examples-box">
+      <h3>Examples</h3>
+      <div class="example-item">
+        <div class="example-quote">"Scientists say one cure cures every disease overnight!"</div>
+        <span class="fake-stamp">FAKE</span>
+        <div class="red-flags"><strong>Red Flags:</strong> Extreme claim, no evidence, unrealistic promise.</div>
+      </div>
+      <div class="example-item">
+        <div class="example-quote">"New video proves the truth, but no news outlets are reporting it!"</div>
+        <span class="fake-stamp">FAKE</span>
+        <div class="red-flags"><strong>Red Flags:</strong> Suspicious wording, possible AI/deepfake, unsupported claim.</div>
+      </div>
+      <div class="example-item">
+        <div class="example-quote">"Celebrity secretly controls the government!"</div>
+        <span class="fake-stamp">FAKE</span>
+        <div class="red-flags"><strong>Red Flags:</strong> Shocking claim, no credible source, emotional language.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="spot-warning">
+    <span class="warn-icon">⚠️</span>
+    <p>If you can't verify it, don't share it.</p>
+  </div>
+</div>
+
+<!-- ===== PAGE 6: TAKE ACTION ===== -->
+<div class="page" id="page-action">
+  <div class="action-hero">
+    <h1>Take Action Against Misinformation</h1>
+    <p>Everyone has a role to play in creating a more informed world.</p>
+  </div>
+
+  <div class="action-columns">
+    <div class="action-col students">
+      <div class="action-col-header students">Students Can</div>
+      <div class="action-col-body">
+        <ul class="action-list">
+          <li>Check the source before reposting</li>
+          <li>Use trusted fact-checking websites</li>
+          <li>Avoid sharing posts that are emotional but unsupported</li>
+          <li>Ask questions instead of assuming something is true</li>
+          <li>Help friends recognize misleading information</li>
+        </ul>
+      </div>
+    </div>
+    <div class="action-col schools">
+      <div class="action-col-header schools">Schools Can</div>
+      <div class="action-col-body">
+        <ul class="action-list">
+          <li>Teach media literacy and source evaluation</li>
+          <li>Show students how to identify bias</li>
+          <li>Help students understand AI-generated content</li>
+          <li>Encourage research using credible databases</li>
+          <li>Practice evaluating real and fake headlines</li>
+        </ul>
+      </div>
+    </div>
+    <div class="action-col platforms">
+      <div class="action-col-header platforms">Platforms Can</div>
+      <div class="action-col-body">
+        <ul class="action-list">
+          <li>Label AI-generated images, audio, and videos</li>
+          <li>Add warnings before users share disputed content</li>
+          <li>Reduce the spread of harmful false claims</li>
+          <li>Make fact-checking tools easier to access</li>
+          <li>Be more transparent about algorithms</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="pledge-section">
+    <span class="pledge-icon">🤝</span>
+    <h2>Take the Pledge</h2>
+    <p id="pledgeText">I pledge to think before I share and verify information before spreading it online.</p>
+    <button class="pledge-btn" id="pledgeBtn" onclick="takePledge()">Take the Pledge</button>
+    <div class="pledge-count">Join <strong id="pledgeCount">2,847</strong> others who have pledged.</div>
+  </div>
+</div>
+
+<!-- ===== PAGE 7: WORKS CITED ===== -->
+<div class="page" id="page-works">
+  <div class="works-container">
+    <h1 class="page-title">Works Cited</h1>
+
+    <div class="citation">
+      <strong>Brennan Center for Justice.</strong> "How to Detect and Guard Against Deceptive AI-Generated Election Information." Brennan Center for Justice, 13 Feb. 2024, <a href="https://www.brennancenter.org/our-work/research-reports/how-detect-and-guard-against-deceptive-ai-generated-election-information" target="_blank">www.brennancenter.org/our-work/research-reports/how-detect-and-guard-against-deceptive-ai-generated-election-information</a>. Accessed 15 May 2026.
+    </div>
+
+    <div class="citation">
+      "Infodemic." <strong>World Health Organization</strong>, <a href="https://www.who.int/health-topics/infodemic" target="_blank">www.who.int/health-topics/infodemic</a>. Accessed 15 May 2026.
+    </div>
+
+    <div class="citation">
+      "Misinformation." <strong>Pew Research Center</strong>, <a href="https://www.pewresearch.org/topic/news-habits-media/media-society/misinformation" target="_blank">www.pewresearch.org/topic/news-habits-media/media-society/misinformation</a>. Accessed 15 May 2026.
+    </div>
+
+    <div class="citation">
+      <strong>Mozilla Foundation.</strong> "Trained for Deception: How Artificial Intelligence Fuels Online Disinformation." Mozilla Foundation, <a href="https://www.mozillafoundation.org/en/campaigns/trained-for-deception-how-artificial-intelligence-fuels-online-disinformation" target="_blank">www.mozillafoundation.org/en/campaigns/trained-for-deception</a>. Accessed 15 May 2026.
+    </div>
+
+    <div class="citation">
+      "Study: False News Spreads Faster than the Truth." <strong>MIT Sloan</strong>, 8 Mar. 2018, <a href="https://mitsloan.mit.edu/ideas-made-to-matter/study-false-news-spreads-faster-truth" target="_blank">mitsloan.mit.edu/ideas-made-to-matter/study-false-news-spreads-faster-truth</a>. Accessed 15 May 2026.
+    </div>
+
+    <div class="citation">
+      <strong>UNESCO.</strong> "Media and Information Literacy and Digital Competencies." UNESCO, 12 Apr. 2025, <a href="https://www.unesco.org/en/articles/media-and-information-literacy-and-digital-competencies" target="_blank">www.unesco.org/en/articles/media-and-information-literacy-and-digital-competencies</a>. Accessed 15 May 2026.
+    </div>
+
+    <div class="citation">
+      <strong>Zewe, Adam.</strong> "Study: On Twitter, False News Travels Faster than True Stories." <em>MIT News</em>, 8 Mar. 2018, <a href="https://news.mit.edu/2018/study-twitter-false-news-travels-faster-true-stories-0308" target="_blank">news.mit.edu/2018/study-twitter-false-news-travels-faster-true-stories-0308</a>. Accessed 15 May 2026.
+    </div>
+  </div>
+</div>
+
+<script>
+  // Navigation
+  function showPage(id) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.nav-links a').forEach(a => a.classList.remove('active'));
+    document.getElementById('page-' + id).classList.add('active');
+    document.getElementById('nav-' + id).classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  // Edit mode
+  let editMode = false;
+  function toggleEdit() {
+    editMode = !editMode;
+    const toggle = document.getElementById('editToggle');
+    const bar = document.getElementById('editBar');
+
+    // All text-containing elements except nav, buttons, inputs
+    const editables = document.querySelectorAll(
+      'p, h1, h2, h3, h4, blockquote, .pvt-label, .pvt-sub, .item-label, ' +
+      '.stat-desc, .stat-source, .example-quote, .red-flags, li, .citation'
+    );
+
+    if (editMode) {
+      toggle.textContent = '✕ Exit Edit';
+      toggle.classList.add('active');
+      bar.classList.remove('hidden');
+      editables.forEach(el => {
+        if (!el.closest('nav') && !el.closest('.edit-bar') && !el.closest('.pledge-section button')) {
+          el.contentEditable = 'true';
+        }
+      });
+    } else {
+      toggle.textContent = '✏ Edit Mode';
+      toggle.classList.remove('active');
+      bar.classList.add('hidden');
+      editables.forEach(el => el.contentEditable = 'false');
+    }
+  }
+
+  // Pledge button
+  let pledged = false;
+  let count = 2847;
+  function takePledge() {
+    if (!pledged) {
+      pledged = true;
+      count++;
+      document.getElementById('pledgeBtn').textContent = '✓ Pledge Taken!';
+      document.getElementById('pledgeBtn').classList.add('pledged');
+      document.getElementById('pledgeCount').textContent = count.toLocaleString();
+      document.getElementById('pledgeText').style.fontWeight = '700';
+      document.getElementById('pledgeText').style.color = '#7fff7f';
+    }
+  }
+</script>
+
+</body>
+</html>
